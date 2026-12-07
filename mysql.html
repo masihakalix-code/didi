@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آموزش MySQL و SQL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#1b1f3b;--mut:#5b6384;--ac:#5b4ae0;--ac2:#0891b2;--line:#e2e5f2;--code:#12162b;--codei:#e6e9ff;--soft:#eceafd}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0e1f;--card:#141935;--ink:#eceeff;--mut:#a3abd1;--ac:#9a8cff;--ac2:#36cfe6;--line:#283058;--code:#070a18;--soft:#1e2350}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/2 Vazirmatn,Tahoma,sans-serif}
+.hero{background:linear-gradient(135deg,#3b2fc9,#5b4ae0 45%,#0891b2);color:#fff;padding:64px 20px 80px;text-align:center}
+.hero h1{font-size:clamp(32px,7vw,54px);line-height:1.4;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 auto;max-width:32em;opacity:.9}
+.tag{display:inline-block;border:1px solid #ffffff66;border-radius:999px;padding:0 16px;font-size:14px;margin-bottom:14px;background:#ffffff1f}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 14px;white-space:nowrap}
+nav a{color:var(--mut);text-decoration:none;font-size:14.5px;padding:0 12px;border-radius:999px;line-height:2.2}
+nav a:hover,nav a:focus-visible{background:var(--soft);color:var(--ac);outline:none}
+main{max-width:780px;margin:-40px auto 0;padding:0 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px 22px;margin-bottom:18px;box-shadow:0 6px 24px #1b1f3b12}
+h2{display:flex;align-items:center;gap:10px;font-size:22px;margin:0 0 6px;font-weight:800}
+h2 i{font-style:normal;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:10px;min-width:34px;height:34px;display:grid;place-items:center;font-size:15px}
+h3{font-size:17px;margin:16px 0 0;color:var(--ac)}
+p{margin:6px 0}
+.tip{background:var(--soft);border-radius:12px;padding:6px 14px;margin:12px 0;font-size:15.5px}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:440px;font-size:15px;line-height:1.8}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ac);font-weight:600}
+pre{direction:ltr;text-align:left;background:var(--code);color:var(--codei);border-radius:12px;padding:12px 16px;overflow-x:auto;font:14px/1.7 ui-monospace,Consolas,monospace;margin:10px 0}
+code{direction:ltr;unicode-bidi:isolate;background:var(--soft);border-radius:6px;padding:0 6px;font:.88em ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+.k{color:#8ab4ff}.c{color:#7f88b8}
+ul{padding-inline-start:22px;margin:6px 0}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g div{border:1px solid var(--line);border-radius:12px;padding:4px 14px 8px}
+@media(max-width:560px){.g{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:0 20px 40px}
+</style>
+</head>
+<body>
+<header class="hero">
+<span class="tag">آموزش مختصر و کاربردی</span>
+<h1>MySQL و SQL از صفر</h1>
+<p>از DBMS و کاربران تا طراحی جدول‌های یک کتابخانه با دستورهای CREATE و ALTER.</p>
+</header>
+<nav aria-label="فهرست">
+<a href="#dbms">DBMS</a><a href="#sqlnosql">SQL و NoSQL</a><a href="#mysql">MySQL</a><a href="#collation">Collation</a><a href="#users">کاربر و دسترسی</a><a href="#pma">phpMyAdmin</a><a href="#lib">پروژه کتابخانه</a><a href="#types">انواع داده</a><a href="#create">CREATE</a><a href="#alter">ALTER</a>
+</nav>
+<main>
+
+<section id="dbms">
+<h2><i>۱</i>سیستم مدیریت پایگاه داده (DBMS)</h2>
+<p>DBMS نرم‌افزاری است که بین برنامه و داده‌ها قرار می‌گیرد. ایجاد بانک، ذخیره، جست‌وجو، ویرایش، امنیت و پشتیبان‌گیری را مدیریت می‌کند.</p>
+<ul><li>کنترل دسترسی کاربران</li><li>جلوگیری از تکرار و ناسازگاری داده</li><li>اجرای هم‌زمان کار چند کاربر</li><li>بازیابی داده هنگام خرابی</li></ul>
+<p>نمونه‌ها: MySQL، PostgreSQL، SQL Server، Oracle، MongoDB.</p>
+</section>
+
+<section id="sqlnosql">
+<h2><i>۲</i>معرفی SQL و NoSQL</h2>
+<div class="g">
+<div><h3>SQL (رابطه‌ای)</h3><p>داده در جدول‌هایی با ساختار ثابت و ارتباط با کلید. زبان آن SQL است. مناسب داده‌های ساخت‌یافته مثل مالی و کتابخانه. نمونه: MySQL.</p></div>
+<div><h3>NoSQL</h3><p>ساختار انعطاف‌پذیر: سند (JSON)، کلید-مقدار، گراف. مناسب داده‌های حجیم و متغیر مثل شبکه اجتماعی. نمونه: MongoDB، Redis.</p></div>
+</div>
+<div class="tip">قانون سرانگشتی: ساختار مشخص و ارتباط زیاد بین داده‌ها = SQL، ساختار متغیر و مقیاس بسیار بزرگ = NoSQL.</div>
+</section>
+
+<section id="mysql">
+<h2><i>۳</i>معرفی MySQL و زبان SQL</h2>
+<p>MySQL یک DBMS رابطه‌ای، متن‌باز و بسیار محبوب است که در وب (به‌خصوص با PHP) زیاد استفاده می‌شود.</p>
+<p><b>SQL</b> (Structured Query Language) زبان استاندارد کار با بانک‌های رابطه‌ای است. دستورهایش چند دسته دارند:</p>
+<div class="tw"><table>
+<tr><th>دسته</th><th>کار</th><th>دستورها</th></tr>
+<tr><td>DDL</td><td>تعریف ساختار</td><td><code>CREATE</code> <code>ALTER</code> <code>DROP</code></td></tr>
+<tr><td>DML</td><td>کار با داده</td><td><code>INSERT</code> <code>UPDATE</code> <code>DELETE</code></td></tr>
+<tr><td>DQL</td><td>خواندن داده</td><td><code>SELECT</code></td></tr>
+<tr><td>DCL</td><td>مدیریت دسترسی</td><td><code>GRANT</code> <code>REVOKE</code></td></tr>
+</table></div>
+</section>
+
+<section id="collation">
+<h2><i>۴</i>Collation</h2>
+<p>Collation مشخص می‌کند متن‌ها چطور <b>مقایسه و مرتب</b> شوند. کنار آن Character Set قرار دارد که تعیین می‌کند چه نویسه‌هایی قابل ذخیره‌اند.</p>
+<ul><li>برای فارسی از <code>utf8mb4</code> استفاده کنید تا حروف فارسی و ایموجی درست ذخیره شوند.</li>
+<li>پسوند <code>ci</code> یعنی حساس به بزرگی و کوچکی حروف نیست (a و A یکی‌اند)؛ <code>cs</code> یعنی حساس است.</li></ul>
+<pre><code><span class="k">CREATE DATABASE</span> library
+  <span class="k">CHARACTER SET</span> utf8mb4
+  <span class="k">COLLATE</span> utf8mb4_persian_ci;</code></pre>
+<p>گزینه رایج دیگر: <code>utf8mb4_unicode_ci</code>.</p>
+</section>
+
+<section id="users">
+<h2><i>۵</i>کاربر، Privileges و Grant</h2>
+<p><b>کاربر (User)</b> حسابی است که به سرور MySQL وصل می‌شود. <b>Privilege</b> اجازه‌ای است که کاربر دارد (مثل خواندن یا حذف). <b>GRANT</b> اجازه می‌دهد و <b>REVOKE</b> پس می‌گیرد. اصل مهم: فقط کمترین دسترسی لازم را بدهید.</p>
+<pre><code><span class="c">-- ساخت کاربر</span>
+<span class="k">CREATE USER</span> 'ali'@'localhost' <span class="k">IDENTIFIED BY</span> 'Pass#123';
+
+<span class="c">-- دادن دسترسی خواندن و درج روی بانک library</span>
+<span class="k">GRANT SELECT, INSERT ON</span> library.* <span class="k">TO</span> 'ali'@'localhost';
+
+<span class="c">-- گرفتن دسترسی</span>
+<span class="k">REVOKE INSERT ON</span> library.* <span class="k">FROM</span> 'ali'@'localhost';
+
+<span class="k">SHOW GRANTS FOR</span> 'ali'@'localhost';
+<span class="k">FLUSH PRIVILEGES</span>;
+<span class="k">DROP USER</span> 'ali'@'localhost';</code></pre>
+<div class="tip">عبارت <code>library.*</code> یعنی همه جدول‌های بانک library. <code>ALL PRIVILEGES</code> همه دسترسی‌ها را می‌دهد.</div>
+</section>
+
+<section id="pma">
+<h2><i>۶</i>محیط phpMyAdmin</h2>
+<p>phpMyAdmin یک رابط وب برای مدیریت MySQL است، بدون نیاز به تایپ همه دستورها. معمولاً با XAMPP نصب می‌شود و آدرسش <code>localhost/phpmyadmin</code> است.</p>
+<ul>
+<li><b>ستون سمت راست یا چپ:</b> فهرست بانک‌ها و جدول‌ها</li>
+<li><b>Structure:</b> ستون‌ها و نوع داده‌ها</li>
+<li><b>SQL:</b> نوشتن و اجرای دستور</li>
+<li><b>Insert / Browse:</b> افزودن و دیدن رکوردها</li>
+<li><b>Export / Import:</b> پشتیبان‌گیری و بازگردانی</li>
+<li><b>Privileges:</b> مدیریت کاربران</li>
+</ul>
+<p>در XAMPP کاربر پیش‌فرض <code>root</code> بدون رمز است؛ روی سرور واقعی حتماً رمز بگذارید.</p>
+</section>
+
+<section id="lib">
+<h2><i>۷</i>محیط عملیاتی: کتابخانه</h2>
+<p>برای تمرین، بانک یک کتابخانه را طراحی می‌کنیم. اول موجودیت‌ها، فیلدها و ارتباط‌ها:</p>
+<div class="tw"><table>
+<tr><th>موجودیت (جدول)</th><th>فیلدها</th></tr>
+<tr><td>members (عضو)</td><td>member_id (کلید)، full_name، phone، joined_at</td></tr>
+<tr><td>books (کتاب)</td><td>book_id (کلید)، title، author، isbn، price، copies</td></tr>
+<tr><td>loans (امانت)</td><td>loan_id (کلید)، member_id، book_id، loan_date، return_date</td></tr>
+</table></div>
+<p><b>روابط:</b> هر عضو می‌تواند چند کتاب امانت بگیرد و هر کتاب را چند عضو (در زمان‌های مختلف) می‌گیرند، یعنی رابطه <b>چند‌به‌چند</b>. جدول واسط <code>loans</code> آن را به دو رابطه یک‌به‌چند تبدیل می‌کند و دو کلید خارجی دارد.</p>
+</section>
+
+<section id="types">
+<h2><i>۸</i>انواع داده و انتخاب آن‌ها</h2>
+<div class="tw"><table>
+<tr><th>نوع</th><th>کاربرد</th><th>مثال در کتابخانه</th></tr>
+<tr><td><code>INT</code></td><td>عدد صحیح (<code>TINYINT</code> و <code>BIGINT</code> کوچک‌تر و بزرگ‌تر)</td><td>member_id</td></tr>
+<tr><td><code>DECIMAL(10,2)</code></td><td>عدد اعشاری دقیق، مناسب پول</td><td>price</td></tr>
+<tr><td><code>FLOAT / DOUBLE</code></td><td>اعشاری تقریبی</td><td>اندازه‌گیری علمی</td></tr>
+<tr><td><code>CHAR(n)</code></td><td>متن با طول ثابت</td><td>isbn (۱۳ رقم)</td></tr>
+<tr><td><code>VARCHAR(n)</code></td><td>متن با طول متغیر تا n</td><td>full_name، title</td></tr>
+<tr><td><code>TEXT</code></td><td>متن طولانی</td><td>توضیحات کتاب</td></tr>
+<tr><td><code>DATE</code></td><td>تاریخ</td><td>loan_date</td></tr>
+<tr><td><code>DATETIME / TIMESTAMP</code></td><td>تاریخ و ساعت</td><td>زمان ثبت</td></tr>
+<tr><td><code>ENUM('a','b')</code></td><td>یکی از چند مقدار ثابت</td><td>وضعیت کتاب</td></tr>
+<tr><td><code>BOOLEAN</code></td><td>درست یا نادرست</td><td>فعال بودن عضو</td></tr>
+</table></div>
+<div class="tip">نکته انتخاب: کوچک‌ترین نوعی که کافی است. شماره تلفن را <code>VARCHAR</code> بگیرید نه <code>INT</code> (صفر اول از بین می‌رود و محاسبه ندارد). پول را با <code>DECIMAL</code> نگه دارید.</div>
+</section>
+
+<section id="create">
+<h2><i>۹</i>دستور ایجاد جدول (CREATE TABLE)</h2>
+<pre><code><span class="k">USE</span> library;
+
+<span class="k">CREATE TABLE</span> members (
+  member_id  <span class="k">INT AUTO_INCREMENT PRIMARY KEY</span>,
+  full_name  <span class="k">VARCHAR</span>(100) <span class="k">NOT NULL</span>,
+  phone      <span class="k">VARCHAR</span>(15),
+  joined_at  <span class="k">DATE</span>
+);
+
+<span class="k">CREATE TABLE</span> books (
+  book_id  <span class="k">INT AUTO_INCREMENT PRIMARY KEY</span>,
+  title    <span class="k">VARCHAR</span>(200) <span class="k">NOT NULL</span>,
+  author   <span class="k">VARCHAR</span>(100),
+  isbn     <span class="k">CHAR</span>(13) <span class="k">UNIQUE</span>,
+  price    <span class="k">DECIMAL</span>(10,2),
+  copies   <span class="k">SMALLINT DEFAULT</span> 1
+);
+
+<span class="k">CREATE TABLE</span> loans (
+  loan_id     <span class="k">INT AUTO_INCREMENT PRIMARY KEY</span>,
+  member_id   <span class="k">INT</span>,
+  book_id     <span class="k">INT</span>,
+  loan_date   <span class="k">DATE</span>,
+  return_date <span class="k">DATE</span>,
+  <span class="k">FOREIGN KEY</span> (member_id) <span class="k">REFERENCES</span> members(member_id),
+  <span class="k">FOREIGN KEY</span> (book_id)   <span class="k">REFERENCES</span> books(book_id)
+);</code></pre>
+<ul><li><code>PRIMARY KEY</code>: کلید اصلی</li><li><code>AUTO_INCREMENT</code>: شماره‌گذاری خودکار</li><li><code>NOT NULL</code>: خالی نباشد</li><li><code>UNIQUE</code>: تکراری نباشد</li><li><code>DEFAULT</code>: مقدار پیش‌فرض</li></ul>
+<p>ترتیب مهم است: جدول‌های members و books باید قبل از loans ساخته شوند.</p>
+</section>
+
+<section id="alter">
+<h2><i>۱۰</i>دستور ALTER</h2>
+<p>ALTER ساختار جدولی را که از قبل ساخته‌ایم تغییر می‌دهد، بدون پاک کردن داده‌ها.</p>
+<pre><code><span class="c">-- افزودن ستون</span>
+<span class="k">ALTER TABLE</span> members <span class="k">ADD COLUMN</span> email <span class="k">VARCHAR</span>(100);
+
+<span class="c">-- تغییر نوع ستون</span>
+<span class="k">ALTER TABLE</span> members <span class="k">MODIFY COLUMN</span> phone <span class="k">VARCHAR</span>(20);
+
+<span class="c">-- تغییر نام و نوع ستون</span>
+<span class="k">ALTER TABLE</span> members <span class="k">CHANGE COLUMN</span> phone mobile <span class="k">VARCHAR</span>(20);
+
+<span class="c">-- حذف ستون</span>
+<span class="k">ALTER TABLE</span> members <span class="k">DROP COLUMN</span> email;
+
+<span class="c">-- تغییر نام جدول</span>
+<span class="k">ALTER TABLE</span> members <span class="k">RENAME TO</span> readers;</code></pre>
+<div class="tip">قبل از <code>DROP</code> و <code>MODIFY</code> از بانک پشتیبان بگیرید؛ حذف ستون، داده‌هایش را برای همیشه پاک می‌کند.</div>
+</section>
+
+</main>
+<footer>آموزش مختصر MySQL و SQL — تمرین درس پایگاه داده</footer>
+</body>
+</html>
